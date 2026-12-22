@@ -1,0 +1,49 @@
+name: Actualizar índice de informes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'informes/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-informes
+  cancel-in-progress: false
+
+jobs:
+  sync-informes:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync informes/informes.json
+        run: node scripts/sync-informes.mjs
+
+      - name: Commit updated index and rebuild GitHub Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- informes/informes.json; then
+            echo "No changes to informes/informes.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add informes/informes.json
+          git commit -m "Actualizar índice de informes automáticamente"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

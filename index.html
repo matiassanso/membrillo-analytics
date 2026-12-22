@@ -108,6 +108,23 @@ section{padding:clamp(4rem,9vw,7rem) 0}
 .bar b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
 .note{font-size:.72rem;color:#6b6a66;margin-top:1.2rem}
 
+/* reports */
+.sr-only:where(:not(:focus-within,:active)){position:absolute!important;clip-path:inset(50%)!important;overflow:hidden!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;white-space:nowrap!important}
+.reports-lead{margin-top:.2rem}
+.reports-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:2.5rem;list-style:none}
+.report{display:flex;flex-direction:column;height:100%;border:1px solid rgba(201,161,74,.35);border-top:2px solid var(--oro);padding:2rem;background:rgba(16,28,46,.32)}
+.report-meta{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--oro);margin-bottom:.75rem}
+.report-meta time{color:var(--ctx);font-variant-numeric:tabular-nums}
+.report h3{font-size:1.55rem;margin-bottom:.7rem}
+.report-summary{font-size:.96rem;color:#d9d6cf;margin-bottom:1.25rem}
+.report-foot{margin-top:auto;padding-top:1.25rem;border-top:1px solid rgba(201,161,74,.2);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.report-file{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ctx)}
+.report-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.report-actions .btn{padding:.65rem 1.15rem;font-size:.72rem}
+.reports-empty{margin-top:2.5rem;border:1px solid rgba(201,161,74,.35);border-top:2px solid var(--oro);padding:2.25rem;background:rgba(16,28,46,.28);display:grid;grid-template-columns:1.2fr auto;gap:2rem;align-items:center}
+.reports-empty h3{font-size:1.7rem;margin:.35rem 0 .65rem}
+.reports-empty .btns{margin-top:0}
+
 /* contact */
 .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
 .contact dl{display:grid;gap:1.2rem}
@@ -121,7 +138,7 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--oro)}
 
 @media(max-width:60rem){
-  .hero .wrap,.two,.contact .wrap{grid-template-columns:1fr}
+  .hero .wrap,.two,.contact .wrap,.reports-empty{grid-template-columns:1fr}
   .vals,.svc{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
   .step:nth-child(2){border-right:0}
@@ -129,7 +146,7 @@ footer a:hover{color:var(--oro)}
   .hero .logo{order:-1;width:min(16rem,70%);margin-inline:0}
 }
 @media(max-width:40rem){
-  .vals,.svc,.steps{grid-template-columns:1fr}
+  .vals,.svc,.steps,.reports-grid{grid-template-columns:1fr}
   .step{border-right:0;border-bottom:1px solid var(--arena)}
   .step:last-child{border-bottom:0}
   .top nav{display:none}
@@ -148,6 +165,7 @@ footer a:hover{color:var(--oro)}
       <a href="#proposito">Propósito</a>
       <a href="#servicios">Servicios</a>
       <a href="#metodo">Método</a>
+      <a href="#informes">Informes</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
@@ -267,6 +285,27 @@ footer a:hover{color:var(--oro)}
   </div>
 </section>
 
+<section id="informes" class="dark" aria-labelledby="inf">
+  <div class="wrap">
+    <p class="eyebrow">Informes</p>
+    <h2 id="inf">Investigación y análisis publicados.</h2>
+    <p class="reports-lead">Data stories, diagnósticos y reportes sectoriales en PDF sobre la realidad productiva de San Juan y Cuyo.</p>
+
+    <div id="informes-lista">
+      <div class="reports-empty">
+        <div>
+          <p class="eyebrow">Próximamente</p>
+          <h3>Primeros informes en preparación.</h3>
+          <p>Estamos elaborando nuestras primeras publicaciones sectoriales. Cuando estén disponibles, vas a poder leerlas y descargarlas en PDF directamente desde esta sección.</p>
+        </div>
+        <div class="btns">
+          <a class="btn sec" href="#contacto">Consultar por un informe</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contacto" class="noche contact" aria-labelledby="cont">
   <div class="wrap">
     <div>
@@ -290,5 +329,160 @@ footer a:hover{color:var(--oro)}
     <a href="https://matiassanso.github.io/">← Volver a matiassanso.github.io</a>
   </div>
 </footer>
+
+<script>
+(() => {
+  const container = document.getElementById('informes-lista');
+  if (!container) return;
+
+  const dateFmt = new Intl.DateTimeFormat('es-AR', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+  function formatDate(iso) {
+    if (typeof iso !== 'string') return '';
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+    if (!match) return iso.trim();
+    const utcDate = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+    return dateFmt.format(utcDate);
+  }
+
+  function resolvePdfHref(entry) {
+    const raw = typeof entry.url === 'string' && entry.url.trim()
+      ? entry.url.trim()
+      : typeof entry.archivo === 'string' && entry.archivo.trim()
+        ? entry.archivo.trim()
+        : '';
+    if (!raw) return null;
+
+    if (/^https:\/\//i.test(raw)) return raw;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(raw) || raw.includes('..')) return null;
+
+    const clean = raw.replace(/^\/+/, '');
+    const prefixed = clean.startsWith('informes/') ? clean : `informes/${clean}`;
+    return prefixed.split('/').map((part) => encodeURIComponent(part)).join('/');
+  }
+
+  function createAccessibleLink(label, srSuffix, href, className, downloadName) {
+    const a = document.createElement('a');
+    a.className = className;
+    a.href = href;
+    if (downloadName) {
+      a.setAttribute('download', downloadName);
+    } else {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    a.append(document.createTextNode(label));
+    const sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = srSuffix;
+    a.append(sr);
+    return a;
+  }
+
+  function renderReports(items) {
+    const valid = items
+      .filter((item) => item && typeof item === 'object' && resolvePdfHref(item))
+      .toSorted((a, b) => String(b.fecha ?? '').localeCompare(String(a.fecha ?? '')));
+
+    if (valid.length === 0) return;
+
+    const list = document.createElement('ul');
+    list.className = 'reports-grid';
+    list.setAttribute('role', 'list');
+
+    for (const item of valid) {
+      const href = resolvePdfHref(item);
+      const titleText = typeof item.titulo === 'string' && item.titulo.trim()
+        ? item.titulo.trim()
+        : String(item.archivo ?? 'Informe').replace(/\.pdf$/i, '');
+
+      const li = document.createElement('li');
+      const card = document.createElement('article');
+      card.className = 'report';
+
+      const meta = document.createElement('div');
+      meta.className = 'report-meta';
+
+      const cat = document.createElement('span');
+      cat.textContent = typeof item.categoria === 'string' && item.categoria.trim()
+        ? item.categoria.trim()
+        : 'Informe PDF';
+      meta.append(cat);
+
+      if (typeof item.fecha === 'string' && item.fecha.trim()) {
+        const time = document.createElement('time');
+        time.dateTime = item.fecha.trim();
+        time.textContent = formatDate(item.fecha.trim());
+        meta.append(time);
+      }
+      card.append(meta);
+
+      const h3 = document.createElement('h3');
+      h3.textContent = titleText;
+      card.append(h3);
+
+      if (typeof item.resumen === 'string' && item.resumen.trim()) {
+        const p = document.createElement('p');
+        p.className = 'report-summary';
+        p.textContent = item.resumen.trim();
+        card.append(p);
+      }
+
+      const foot = document.createElement('div');
+      foot.className = 'report-foot';
+
+      const fileMeta = document.createElement('span');
+      fileMeta.className = 'report-file';
+      const metaParts = ['PDF'];
+      if (typeof item.paginas === 'number' && item.paginas > 0) metaParts.push(`${item.paginas} págs.`);
+      if (typeof item.tamano === 'string' && item.tamano.trim()) metaParts.push(item.tamano.trim());
+      fileMeta.textContent = metaParts.join(' · ');
+      foot.append(fileMeta);
+
+      const actions = document.createElement('div');
+      actions.className = 'report-actions';
+
+      const fileName = typeof item.archivo === 'string' && item.archivo.trim()
+        ? item.archivo.trim().split('/').pop()
+        : `${titleText}.pdf`;
+
+      actions.append(
+        createAccessibleLink('Leer PDF', `: ${titleText} (abre en una pestaña nueva)`, href, 'btn pri', null),
+        createAccessibleLink('Descargar', ` ${titleText} en PDF`, href, 'btn sec', fileName),
+      );
+      foot.append(actions);
+
+      card.append(foot);
+      li.append(card);
+      list.append(li);
+    }
+
+    container.replaceChildren(list);
+  }
+
+  async function loadReports() {
+    try {
+      const options = { cache: 'no-cache' };
+      if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+        options.signal = AbortSignal.timeout(8000);
+      }
+      const res = await fetch('informes/informes.json', options);
+      if (!res.ok) return;
+      const data = await res.json();
+      const items = Array.isArray(data) ? data : Array.isArray(data?.informes) ? data.informes : [];
+      renderReports(items);
+    } catch (_) {
+      // Mantiene el estado por defecto si aún no hay informes o no se pudo cargar el índice.
+    }
+  }
+
+  loadReports();
+})();
+</script>
 </body>
 </html>
