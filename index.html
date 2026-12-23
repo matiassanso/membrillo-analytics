@@ -94,9 +94,34 @@ section{padding:clamp(4rem,9vw,7rem) 0}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:2.5rem;border:1px solid var(--arena)}
 .step{padding:1.6rem;border-right:1px solid var(--arena);background:#fff}
 .step:last-child{border-right:0}
-.step .k{font-size:.72rem;letter-spacing:.24em;color:var(--oro);font-weight:500}
-.step h3{font-size:1.4rem;margin:.4rem 0 .5rem}
+.step .k{display:block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#8a6a22;font-weight:500}
+.step h3{font-size:1.35rem;margin:.45rem 0 .5rem}
 .step p{font-size:.92rem}
+.rules-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:1.5rem;list-style:none}
+.rules-strip li{border:1px solid var(--arena);border-left:2px solid var(--oro);background:#fff;padding:1.1rem 1.25rem;font-size:.88rem}
+.rules-strip strong{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--noche);margin-bottom:.35rem}
+.protocol{margin-top:1.5rem;border:1px solid var(--arena);background:#fff}
+.protocol summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.75rem;padding:1rem 1.4rem;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--noche);user-select:none}
+.protocol summary::-webkit-details-marker{display:none}
+.protocol summary:hover{background:#f7f4ec}
+.protocol summary::before{content:"";inline-size:.6rem;block-size:.6rem;flex-shrink:0;border-right:1.8px solid #8a6a22;border-bottom:1.8px solid #8a6a22;transform:rotate(-45deg);margin-right:.15rem}
+.protocol[open] > summary{border-bottom:1px solid var(--arena)}
+.protocol[open] > summary::before{transform:rotate(45deg) translate(-1px,-1px)}
+.protocol::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
+.protocol:not([open])::details-content{block-size:0}
+@media(prefers-reduced-motion:no-preference){
+  .protocol summary::before{transition:transform .2s ease}
+  .protocol::details-content{transition:block-size .28s ease,content-visibility .28s ease allow-discrete}
+}
+.protocol-body{padding:1.4rem 1.5rem 1.6rem}
+.protocol-wrap{overflow-x:auto}
+.protocol-table{width:100%;border-collapse:collapse;font-size:.9rem;text-align:left}
+.protocol-table caption{text-align:left;font-size:.82rem;color:#5b5a55;margin-bottom:1rem}
+.protocol-table th,.protocol-table td{padding:.75rem .9rem;border-bottom:1px solid var(--arena);vertical-align:top}
+.protocol-table thead th{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#8a6a22;font-weight:500;border-bottom:2px solid var(--arena)}
+.protocol-table tbody th{font-weight:500;color:var(--noche);white-space:nowrap}
+.protocol-table tbody tr:last-child th,.protocol-table tbody tr:last-child td{border-bottom:0}
+.protocol-phase{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sec);white-space:nowrap}
 
 /* dataviz */
 .viz{margin-top:3rem;border:1px solid var(--arena);background:#fff;padding:2rem}
@@ -140,6 +165,7 @@ footer a:hover{color:var(--oro)}
 @media(max-width:60rem){
   .hero .wrap,.two,.contact .wrap,.reports-empty{grid-template-columns:1fr}
   .vals,.svc{grid-template-columns:1fr 1fr}
+  .rules-strip{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
   .step:nth-child(2){border-right:0}
   .step:nth-child(-n+2){border-bottom:1px solid var(--arena)}
@@ -151,6 +177,7 @@ footer a:hover{color:var(--oro)}
   .step:last-child{border-bottom:0}
   .top nav{display:none}
   .bar{grid-template-columns:5.5rem 1fr 3rem;gap:.6rem}
+  .protocol-table tbody th,.protocol-phase{white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -264,14 +291,93 @@ footer a:hover{color:var(--oro)}
 
 <section id="metodo" class="light" aria-labelledby="met">
   <div class="wrap">
-    <p class="eyebrow">Metodología Data Story</p>
-    <h2 id="met">De los datos a la acción, en cuatro pasos.</h2>
+    <p class="eyebrow">Metodología Científica de BI</p>
+    <h2 id="met">De los datos a la decisión, con método verificable.</h2>
+    <p>Integramos el método científico empírico con nuestra secuencia narrativa en cuatro fases: primero la evidencia, después el veredicto.</p>
+
     <div class="steps">
-      <div class="step"><span class="k">01</span><h3>Contexto</h3><p>Qué se decide y con qué información contamos.</p></div>
-      <div class="step"><span class="k">02</span><h3>Hallazgos</h3><p>Lo que muestran los datos, con fuente y período.</p></div>
-      <div class="step"><span class="k">03</span><h3>Implicancias</h3><p>Qué significan para la organización.</p></div>
-      <div class="step"><span class="k">04</span><h3>Acciones</h3><p>Qué hacer, en qué orden y cómo medirlo.</p></div>
+      <div class="step">
+        <span class="k">01 · Información</span>
+        <h3>Problema e hipótesis</h3>
+        <p>Definimos la brecha de decisión, el contexto sectorial y 3 a 5 hipótesis falsables con umbrales cuantitativos previos.</p>
+      </div>
+      <div class="step">
+        <span class="k">02 · Análisis</span>
+        <h3>Muestra y arquitectura BI</h3>
+        <p>Delimitamos el universo, construimos el pipeline ETL y el modelo en estrella, y declaramos límites de validez.</p>
+      </div>
+      <div class="step">
+        <span class="k">03 · Insight</span>
+        <h3>Contrastación empírica</h3>
+        <p>Evidencia primero, veredicto después: probamos cada hipótesis con gráficos trazables (confirmada, parcial o refutada).</p>
+      </div>
+      <div class="step">
+        <span class="k">04 · Decisión</span>
+        <h3>Acción 30–90 días y monitoreo</h3>
+        <p>Traducimos hallazgos en planes priorizados y tableros recurrentes para medir si cada decisión movió los indicadores.</p>
+      </div>
     </div>
+
+    <ul class="rules-strip" role="list" aria-label="Reglas transversales de calidad">
+      <li><strong>Dato ≠ interpretación</strong>Separamos evidencia, análisis y recomendación: no afirmamos causalidad donde solo hay correlación o muestra acotada.</li>
+      <li><strong>Reproducibilidad y trazabilidad</strong>Cada cifra surge de datasets limpios en esquema en estrella, scripts versionables y fuentes con fecha de corte.</li>
+      <li><strong>Economía visual y verbal</strong>Un hallazgo por gráfico, lenguaje directo sin relleno y un único acento dorado sobre el dato principal.</li>
+    </ul>
+
+    <details class="protocol">
+      <summary>Ver protocolo estándar completo (7 etapas y entregable ejecutivo)</summary>
+      <div class="protocol-body">
+        <div class="protocol-wrap">
+          <table class="protocol-table">
+            <caption>Secuencia estándar aplicada en todos los proyectos de Membrillo Analytics.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Etapa científica</th>
+                <th scope="col">Fase narrativa</th>
+                <th scope="col">Propósito y entregable clave</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">01. Problema y contexto</th>
+                <td class="protocol-phase">Información</td>
+                <td>Definir qué decisión falta responder y enmarcarla con indicadores sectoriales oficiales verificados.</td>
+              </tr>
+              <tr>
+                <th scope="row">02. Preguntas e hipótesis</th>
+                <td class="protocol-phase">Información</td>
+                <td>Operacionalizar preguntas acotadas en una matriz de hipótesis falsables con variables BI y umbral explícito de contrastación.</td>
+              </tr>
+              <tr>
+                <th scope="row">03. Diseño muestral y BI</th>
+                <td class="protocol-phase">Análisis</td>
+                <td>Separar universo objetivo y grupo de referencia, trabajar con cortes longitudinales, ejecutar ETL y análisis textual, modelar esquema en estrella (DAX) y declarar alcances e incertidumbre.</td>
+              </tr>
+              <tr>
+                <th scope="row">04. Contrastación empírica</th>
+                <td class="protocol-phase">Insight</td>
+                <td>Presentar cada hipótesis en orden estricto (indicador, gráfico dedicado, tabla trazable y veredicto) y consolidar una tabla de síntesis científica.</td>
+              </tr>
+              <tr>
+                <th scope="row">05. Planes de acción (30–90 d)</th>
+                <td class="protocol-phase">Decisión</td>
+                <td>Bajar cada hallazgo a fichas accionables: activos verificados, oportunidades prioritarias, acciones rápidas a 30 días e iniciativas estructurales a 90 días.</td>
+              </tr>
+              <tr>
+                <th scope="row">06. Conclusiones y monitoreo</th>
+                <td class="protocol-phase">Decisión</td>
+                <td>Sintetizar las palancas gestionables que explican el desempeño y dejar operativo un tablero recurrente (mensual o trimestral).</td>
+              </tr>
+              <tr>
+                <th scope="row">07. Resumen y referencias</th>
+                <td class="protocol-phase">Transversal</td>
+                <td>Redactar al final el resumen ejecutivo de página 1 (banda de KPIs, contexto, método, hallazgo y recomendación) y respaldar cada cifra con fuentes numeradas, fecha de corte y URL verificable.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
 
     <figure class="viz">
       <h3>El turismo concentra la mayor parte de las consultas</h3>
@@ -280,7 +386,7 @@ footer a:hover{color:var(--oro)}
       <div class="bar"><span>Gastronomía</span><i style="width:41%"></i><b>41%</b></div>
       <div class="bar"><span>Alojamiento</span><i style="width:29%"></i><b>29%</b></div>
       <div class="bar"><span>Transporte</span><i style="width:14%"></i><b>14%</b></div>
-      <figcaption class="note">Datos de ejemplo para ilustrar el estilo de visualización de la marca. No corresponden a un cliente real.</figcaption>
+      <figcaption class="note">Ejemplo de economía visual: un gráfico responde una pregunta, con un único acento dorado en el hallazgo principal. Datos ilustrativos.</figcaption>
     </figure>
   </div>
 </section>
