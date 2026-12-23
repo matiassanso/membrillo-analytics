@@ -123,16 +123,6 @@ section{padding:clamp(4rem,9vw,7rem) 0}
 .protocol-table tbody tr:last-child th,.protocol-table tbody tr:last-child td{border-bottom:0}
 .protocol-phase{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sec);white-space:nowrap}
 
-/* dataviz */
-.viz{margin-top:3rem;border:1px solid var(--arena);background:#fff;padding:2rem}
-.viz h3{font-size:1.5rem}
-.viz .meta{font-size:.8rem;color:#6b6a66;margin:.25rem 0 1.4rem}
-.bar{display:grid;grid-template-columns:8rem 1fr 3.5rem;gap:1rem;align-items:center;margin:.55rem 0;font-size:.9rem}
-.bar i{display:block;height:1.1rem;background:var(--noche)}
-.bar.focus i{background:var(--oro)}
-.bar b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
-.note{font-size:.72rem;color:#6b6a66;margin-top:1.2rem}
-
 /* reports */
 .sr-only:where(:not(:focus-within,:active)){position:absolute!important;clip-path:inset(50%)!important;overflow:hidden!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;white-space:nowrap!important}
 .reports-lead{margin-top:.2rem}
@@ -176,7 +166,6 @@ footer a:hover{color:var(--oro)}
   .step{border-right:0;border-bottom:1px solid var(--arena)}
   .step:last-child{border-bottom:0}
   .top nav{display:none}
-  .bar{grid-template-columns:5.5rem 1fr 3rem;gap:.6rem}
   .protocol-table tbody th,.protocol-phase{white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -373,16 +362,6 @@ footer a:hover{color:var(--oro)}
         </div>
       </div>
     </details>
-
-    <figure class="viz">
-      <h3>El turismo concentra la mayor parte de las consultas</h3>
-      <p class="meta">Ejemplo ilustrativo · participación por tema, %</p>
-      <div class="bar focus"><span>Turismo</span><i style="width:68%"></i><b>68%</b></div>
-      <div class="bar"><span>Gastronomía</span><i style="width:41%"></i><b>41%</b></div>
-      <div class="bar"><span>Alojamiento</span><i style="width:29%"></i><b>29%</b></div>
-      <div class="bar"><span>Transporte</span><i style="width:14%"></i><b>14%</b></div>
-      <figcaption class="note">Ejemplo de economía visual: un gráfico responde una pregunta, con un único acento dorado en el hallazgo principal. Datos ilustrativos.</figcaption>
-    </figure>
   </div>
 </section>
 
